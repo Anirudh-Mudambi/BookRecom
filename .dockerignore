@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+
+# Node / Frontend build
+frontend/node_modules
+frontend/dist
+
+# Python
+.venv
+venv
+ENV
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+backend/__pycache__
+
+# IDE
+.vscode
+.idea
+.gemini

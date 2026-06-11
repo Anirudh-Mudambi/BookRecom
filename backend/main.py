@@ -139,3 +139,40 @@ async def health_check():
         "dataset_loaded": recommender.is_loaded,
         "total_books": recommender.get_statistics()["total_books"] if recommender.is_loaded else 0,
     }
+
+
+# ---------------------------------------------------------------------------
+# Static Frontend Serving
+# ---------------------------------------------------------------------------
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+# Find the path to the frontend dist directory
+FRONTEND_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)), "frontend", "dist"
+)
+
+if os.path.exists(FRONTEND_DIR):
+    print(f"[BOOKRECOM] Serving static frontend files from {FRONTEND_DIR}")
+    
+    # Mount the assets directory specifically
+    assets_dir = os.path.join(FRONTEND_DIR, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+        
+    # Catch-all route to serve other static files or fallback to index.html for React Router
+    @app.get("/{path_name:path}", tags=["Static"])
+    async def catch_all(path_name: str):
+        # Prevent catching API requests that aren't defined
+        if path_name.startswith("api"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+            
+        file_path = os.path.join(FRONTEND_DIR, path_name)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+            
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+else:
+    print(f"[BOOKRECOM] WARNING: Frontend build folder not found at {FRONTEND_DIR}. "
+          f"Static files will not be served.")

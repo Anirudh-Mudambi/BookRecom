@@ -195,7 +195,7 @@ export default function HomePage() {
           ============================================================ */}
       <section className="max-w-7xl mx-auto px-4 mt-24">
         <motion.div
-          initial="hidden" whileInView="visible" viewport={{ once: true }}
+          initial="hidden" animate="visible"
           variants={fadeUp}
           className="text-center mb-12"
         >
@@ -223,7 +223,7 @@ export default function HomePage() {
           ============================================================ */}
       <section className="max-w-5xl mx-auto px-4 mt-28 mb-12">
         <motion.div
-          initial="hidden" whileInView="visible" viewport={{ once: true }}
+          initial="hidden" animate="visible"
           variants={fadeUp}
           className="text-center mb-14"
         >
@@ -240,8 +240,7 @@ export default function HomePage() {
             <React.Fragment key={step.label}>
               <motion.div
                 initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
                 className="glass rounded-2xl px-6 py-4 w-full max-w-md flex items-center gap-4 hover:border-primary-500/30 hover:glow transition-all"
               >
@@ -256,8 +255,7 @@ export default function HomePage() {
               {i < workflowSteps.length - 1 && (
                 <motion.div
                   initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
+                  animate={{ scaleY: 1 }}
                   transition={{ delay: i * 0.12 + 0.1, duration: 0.3 }}
                   className="w-0.5 h-6 bg-gradient-to-b from-primary-500 to-purple-500 rounded-full origin-top"
                 />
